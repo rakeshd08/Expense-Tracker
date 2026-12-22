@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootWelcome"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <!-- Full-bleed concave lavender wave flowing edge-to-edge under nav bar -->
+    <ImageView
+        android:id="@+id/ivWelcomeWave"
+        android:layout_width="match_parent"
+        android:layout_height="340dp"
+        android:layout_gravity="bottom"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_welcome_wave" />
+
+    <!-- Foreground content respecting system bars -->
+    <LinearLayout
+        android:id="@+id/llWelcomeContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="28dp">
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.35" />
+
+        <!-- Vector purple wallet logo with halo & dots -->
+        <ImageView
+            android:id="@+id/ivWalletLogo"
+            android:layout_width="164dp"
+            android:layout_height="142dp"
+            android:contentDescription="@string/cd_wallet_logo"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_wallet_hero" />
+
+        <TextView
+            android:id="@+id/tvAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:gravity="center"
+            android:letterSpacing="-0.025"
+            android:text="@string/app_name"
+            android:textColor="@color/purple_primary"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvTagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:gravity="center"
+            android:letterSpacing="0.02"
+            android:text="@string/app_tagline"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.55" />
+
+        <!-- Centered compact pill Get Started button floating inside wave -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnGetStarted"
+            android:layout_width="216dp"
+            android:layout_height="52dp"
+            android:layout_marginBottom="72dp"
+            android:background="@drawable/btn_get_started_pill"
+            android:elevation="4dp"
+            android:fontFamily="@font/plus_jakarta_sans"
+            android:stateListAnimator="@null"
+            android:text="@string/get_started"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+</FrameLayout>

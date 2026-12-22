@@ -1,0 +1,6 @@
+{
+  "name": "Expense Tracker",
+  "description": "Track, manage, and save monthly expenses with a clean purple and lavender interface backed by persistent SQLite storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

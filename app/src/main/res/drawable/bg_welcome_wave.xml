@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="320dp"
+    android:viewportWidth="360"
+    android:viewportHeight="320">
+
+    <!-- Main smooth concave U-shaped lavender wave -->
+    <path
+        android:pathData="M0,10 C68,18 118,118 180,118 C242,118 292,20 360,10 L360,320 L0,320 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="180"
+                android:startY="10"
+                android:endX="180"
+                android:endY="320"
+                android:type="linear">
+                <item android:offset="0" android:color="#C384FA" />
+                <item android:offset="0.45" android:color="#D9B3FC" />
+                <item android:offset="1" android:color="#F1E1FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft lighter translucent overlapping wave in lower area -->
+    <path
+        android:fillColor="#F4E9FF"
+        android:fillAlpha="0.52"
+        android:pathData="M0,185 C58,154 114,228 186,216 C246,206 296,138 360,152 L360,320 L0,320 Z" />
+
+    <!-- Subtle bottom-most soft mist wave -->
+    <path
+        android:fillColor="#FBF6FF"
+        android:fillAlpha="0.38"
+        android:pathData="M0,260 C92,228 190,290 360,248 L360,320 L0,320 Z" />
+
+</vector>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="360dp"
+    android:height="196dp"
+    android:viewportWidth="360"
+    android:viewportHeight="196">
+
+    <!-- Upper soft pale lavender gradient base -->
+    <path
+        android:pathData="M0,0 L360,0 L360,180 C295,180 245,146 180,146 C115,146 65,180 0,180 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="180"
+                android:startY="0"
+                android:endX="180"
+                android:endY="180"
+                android:type="linear">
+                <item android:offset="0" android:color="#F4EAFF" />
+                <item android:offset="1" android:color="#E8D4FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Gentle secondary mid-lavender wave sweeping across behind title and Date label -->
+    <path
+        android:fillColor="#DFC4FE"
+        android:fillAlpha="0.58"
+        android:pathData="M0,92 C64,110 116,66 184,78 C252,90 302,112 360,94 L360,182 C292,182 246,140 180,140 C114,140 68,182 0,182 Z" />
+
+    <!-- Subtle inner crest accent rising gently behind the Date card -->
+    <path
+        android:fillColor="#D4AEFC"
+        android:fillAlpha="0.32"
+        android:pathData="M0,136 C78,120 132,144 180,138 C236,131 292,118 360,132 L360,182 C292,182 246,142 180,142 C114,142 68,182 0,182 Z" />
+
+</vector>

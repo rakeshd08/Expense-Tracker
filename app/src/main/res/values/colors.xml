@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Purple & Lavender Palette -->
+    <color name="purple_primary">#4B007D</color>
+    <color name="purple_primary_dark">#36005C</color>
+    <color name="purple_primary_mid">#64149E</color>
+    <color name="purple_accent">#7C3AED</color>
+    <color name="lavender_secondary">#E9D5FF</color>
+    <color name="lavender_soft">#F4ECFF</color>
+    <color name="lavender_wave_light">#EFE2FF</color>
+    <color name="lavender_wave_mid">#DFC5FC</color>
+    <color name="lavender_wave_deep">#B875F2</color>
+
+    <!-- Backgrounds & Surfaces -->
+    <color name="bg_white">#FFFAFF</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="surface_muted">#F8F4FC</color>
+    <color name="stroke_lavender">#E4D7F8</color>
+    <color name="divider_subtle">#EFE8FA</color>
+    <color name="overlay_scrim">#7319072B</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#1E132B</color>
+    <color name="text_secondary">#67567A</color>
+    <color name="text_hint">#9687A8</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="text_on_dark_muted">#E9D5FF</color>
+
+    <!-- Action Accent Colors -->
+    <color name="green_accent">#16A34A</color>
+    <color name="green_accent_dark">#15803D</color>
+    <color name="green_soft">#DCFCE7</color>
+    <color name="red_delete">#E11D48</color>
+    <color name="red_delete_dark">#BE123C</color>
+    <color name="red_soft">#FEE2E2</color>
+
+    <!-- Utility Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="ripple_purple">#294B007D</color>
+    <color name="ripple_light">#33FFFFFF</color>
+
+    <!-- Category Badge Colors -->
+    <color name="cat_food_bg">#FFF1E0</color>
+    <color name="cat_food_fg">#C2410C</color>
+    <color name="cat_travel_bg">#E0F2FE</color>
+    <color name="cat_travel_fg">#0369A1</color>
+    <color name="cat_shopping_bg">#F3E8FF</color>
+    <color name="cat_shopping_fg">#6B21A8</color>
+    <color name="cat_bills_bg">#CCFBF1</color>
+    <color name="cat_bills_fg">#0F766E</color>
+    <color name="cat_health_bg">#FFE4E6</color>
+    <color name="cat_health_fg">#BE123C</color>
+    <color name="cat_education_bg">#E0E7FF</color>
+    <color name="cat_education_fg">#4338CA</color>
+    <color name="cat_others_bg">#F1F5F9</color>
+    <color name="cat_others_fg">#475569</color>
+</resources>

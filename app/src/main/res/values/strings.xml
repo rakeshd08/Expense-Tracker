@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">Expense Tracker</string>
+    <string name="app_tagline">Track &#8226; Manage &#8226; Save</string>
+    <string name="get_started">Get Started</string>
+    <string name="welcome_subtitle">Smart monthly budgeting made simple and private.</string>
+
+    <!-- Create New Month -->
+    <string name="create_new_month">Create New Month</string>
+    <string name="select_month">Select Month</string>
+    <string name="select_year">Select Year</string>
+    <string name="create">Create</string>
+    <string name="create_month_hint">Choose the month and year to start tracking your expenses.</string>
+    <string name="error_month_exists">This month already exists. Please choose a different month.</string>
+    <string name="month_created_msg">Created %1$s</string>
+
+    <!-- Dashboard -->
+    <string name="my_expenses">My Expenses</string>
+    <string name="total_expenses">Total Expenses</string>
+    <string name="entries_label">Entries</string>
+    <string name="avg_per_entry_label">Avg/Entry</string>
+    <string name="currency_symbol">&#8377;</string>
+    <string name="search_expenses_hint">Search expenses…</string>
+    <string name="empty_expenses_title">No expenses yet</string>
+    <string name="empty_expenses_subtitle">Tap the + button below to log your first expense for this month.</string>
+    <string name="empty_search_title">No matching expenses</string>
+    <string name="empty_search_subtitle">Try searching with a different keyword.</string>
+    <string name="switch_month_title">Switch Month</string>
+    <string name="add_new_month_action">+ Create New Month</string>
+    <string name="category_breakdown_title">Monthly Overview</string>
+    <string name="no_breakdown_data">Add expenses to view your monthly overview.</string>
+    <string name="close">Close</string>
+
+    <!-- Add Expense -->
+    <string name="add_expense">Add Expense</string>
+    <string name="date_label">Date</string>
+    <string name="item_label">Item</string>
+    <string name="item_hint">e.g. Groceries, Rice, Cab fare</string>
+    <string name="category_label">Category</string>
+    <string name="amount_label">Amount</string>
+    <string name="amount_hint">0.00</string>
+    <string name="save">Save</string>
+    <string name="expense_saved_msg">Expense saved successfully</string>
+
+    <!-- Edit Expense -->
+    <string name="edit_expense">Edit Expense</string>
+    <string name="update_expense">Update Expense</string>
+    <string name="cancel">Cancel</string>
+    <string name="expense_updated_msg">Expense updated successfully</string>
+
+    <!-- Delete Expense -->
+    <string name="delete_dialog_title">Delete this expense?</string>
+    <string name="delete_dialog_message">This action cannot be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="expense_deleted_msg">Expense deleted</string>
+    <string name="delete_month_title">Delete this month?</string>
+    <string name="delete_month_message">This will delete %1$s and all of its expenses. This action cannot be undone.</string>
+    <string name="month_deleted_msg">Deleted %1$s</string>
+
+    <!-- Validation -->
+    <string name="error_empty_date">Please select a valid date.</string>
+    <string name="error_empty_item">Please enter an item name.</string>
+    <string name="error_invalid_amount">Please enter a valid amount greater than 0.</string>
+    <string name="error_save_failed">Could not save expense. Please try again.</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_wallet_logo">Expense Tracker wallet logo</string>
+    <string name="cd_search">Search expenses</string>
+    <string name="cd_close_search">Clear and close search</string>
+    <string name="cd_add_expense">Add new expense</string>
+    <string name="cd_edit_expense">Edit expense</string>
+    <string name="cd_delete_expense">Delete expense</string>
+    <string name="cd_delete_month">Delete month</string>
+    <string name="cd_create_month">Create new month</string>
+    <string name="cd_switch_month">Switch month</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_home">Go to home</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_chart">View monthly overview</string>
+    <string name="cd_category_icon">Expense category icon</string>
+    <string name="cd_calendar">Select date</string>
+</resources>

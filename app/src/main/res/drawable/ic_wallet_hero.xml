@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="180dp"
+    android:height="156dp"
+    android:viewportWidth="180"
+    android:viewportHeight="156">
+
+    <!-- Soft lavender circular halo behind wallet -->
+    <path
+        android:fillColor="#EDE2FC"
+        android:pathData="M90,22 A48,48 0 1,0 90,118 A48,48 0 1,0 90,22 Z" />
+
+    <!-- Soft oval shadow under wallet -->
+    <path
+        android:fillColor="#E9DFF7"
+        android:pathData="M34,132 C34,127 59,124 90,124 C121,124 146,127 146,132 C146,137 121,140 90,140 C59,140 34,137 34,132 Z" />
+
+    <!-- Floating accent dot (left) -->
+    <path
+        android:fillColor="#D9B4FD"
+        android:pathData="M38,94 A5.2,5.2 0 1,0 38,104.4 A5.2,5.2 0 1,0 38,94 Z" />
+
+    <!-- Floating accent dot (top-right) -->
+    <path
+        android:fillColor="#E1C6FD"
+        android:pathData="M140,48 A3.8,3.8 0 1,0 140,55.6 A3.8,3.8 0 1,0 140,48 Z" />
+
+    <!-- Back peeking card (tilted dark purple) -->
+    <path
+        android:pathData="M52,58 L108,33 C112,31.2 116.6,33 118.4,37 L128,58 L52,66 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="58"
+                android:startY="40"
+                android:endX="120"
+                android:endY="62"
+                android:type="linear">
+                <item android:offset="0" android:color="#7C2AE8" />
+                <item android:offset="1" android:color="#4B007D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Front peeking card (soft violet gradient) -->
+    <path
+        android:pathData="M50,62 C50,56.5 54.5,52 60,52 L119,52 C124.5,52 129,56.5 129,62 L129,72 L50,72 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="52"
+                android:startY="54"
+                android:endX="128"
+                android:endY="72"
+                android:type="linear">
+                <item android:offset="0" android:color="#B370F7" />
+                <item android:offset="1" android:color="#8C3BE6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle inner card highlight strip -->
+    <path
+        android:fillColor="#D4AAFE"
+        android:fillAlpha="0.55"
+        android:pathData="M60,57 L96,57 C97.5,57 98.5,58.2 98.5,59.5 C98.5,60.8 97.5,62 96,62 L60,62 C58.5,62 57.5,60.8 57.5,59.5 C57.5,58.2 58.5,57 60,57 Z" />
+
+    <!-- Main rounded purple wallet body -->
+    <path
+        android:pathData="M45,74 C45,67.4 50.4,62 57,62 L123,62 C129.6,62 135,67.4 135,74 L135,112 C135,118.6 129.6,124 123,124 L57,124 C50.4,124 45,118.6 45,112 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="45"
+                android:startY="64"
+                android:endX="132"
+                android:endY="124"
+                android:type="linear">
+                <item android:offset="0" android:color="#8E2DE2" />
+                <item android:offset="0.55" android:color="#6200A6" />
+                <item android:offset="1" android:color="#3D0068" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Crisp subtle white clasp band peeking at right edge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M111,83 L137,83 C139.2,83 141,84.8 141,87 L141,101 C141,103.2 139.2,105 137,105 L111,105 C104.9,105 100,100.1 100,94 C100,87.9 104.9,83 111,83 Z" />
+
+    <!-- Purple inner clasp pill -->
+    <path
+        android:fillColor="#5B0599"
+        android:pathData="M112,87.5 L137,87.5 L137,100.5 L112,100.5 C108.4,100.5 105.5,97.6 105.5,94 C105.5,90.4 108.4,87.5 112,87.5 Z" />
+
+    <!-- White round snap button inside clasp -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M113,89.8 A4.2,4.2 0 1,0 113,98.2 A4.2,4.2 0 1,0 113,89.8 Z" />
+
+    <!-- White seam highlight under clasp -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.22"
+        android:pathData="M45,109 C45,108 135,108 135,109 L135,112 C135,118.6 129.6,124 123,124 L57,124 C50.4,124 45,118.6 45,112 Z" />
+
+</vector>

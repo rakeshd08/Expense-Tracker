@@ -18,6 +18,10 @@
         <item name="fontFamily">@font/plus_jakarta_sans</item>
     </style>
 
+    <style name="Theme.ExpenseTracker.Launcher" parent="Theme.ExpenseTracker">
+        <item name="android:windowBackground">@drawable/bg_launch_splash</item>
+    </style>
+
     <style name="Theme.ExpenseTracker.DialogOverlay" parent="Theme.ExpenseTracker">
         <item name="android:windowBackground">@color/overlay_scrim</item>
         <item name="android:windowIsTranslucent">true</item>

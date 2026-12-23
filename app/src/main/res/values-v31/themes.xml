@@ -18,12 +18,10 @@
         <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:windowSplashScreenBackground">@color/white</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/white</item>
     </style>
 
     <style name="Theme.ExpenseTracker.Launcher" parent="Theme.ExpenseTracker">
         <item name="android:windowSplashScreenBackground">@color/white</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/white</item>
     </style>
 </resources>

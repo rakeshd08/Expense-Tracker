@@ -6,25 +6,25 @@
     android:viewportWidth="180"
     android:viewportHeight="156">
 
-    <!-- Soft lavender circular halo behind wallet -->
+    <!-- Soft lavender circular halo behind wallet (pure cubic Bezier circle) -->
     <path
         android:fillColor="#EDE2FC"
-        android:pathData="M90,22 A48,48 0 1,0 90,118 A48,48 0 1,0 90,22 Z" />
+        android:pathData="M90,22 C116.51,22 138,43.49 138,70 C138,96.51 116.51,118 90,118 C63.49,118 42,96.51 42,70 C42,43.49 63.49,22 90,22 Z" />
 
     <!-- Soft oval shadow under wallet -->
     <path
         android:fillColor="#E9DFF7"
         android:pathData="M34,132 C34,127 59,124 90,124 C121,124 146,127 146,132 C146,137 121,140 90,140 C59,140 34,137 34,132 Z" />
 
-    <!-- Floating accent dot (left) -->
+    <!-- Floating accent dot (left, pure cubic Bezier circle) -->
     <path
         android:fillColor="#D9B4FD"
-        android:pathData="M38,94 A5.2,5.2 0 1,0 38,104.4 A5.2,5.2 0 1,0 38,94 Z" />
+        android:pathData="M38,94 C40.87,94 43.2,96.33 43.2,99.2 C43.2,102.07 40.87,104.4 38,104.4 C35.13,104.4 32.8,102.07 32.8,99.2 C32.8,96.33 35.13,94 38,94 Z" />
 
-    <!-- Floating accent dot (top-right) -->
+    <!-- Floating accent dot (top-right, pure cubic Bezier circle) -->
     <path
         android:fillColor="#E1C6FD"
-        android:pathData="M140,48 A3.8,3.8 0 1,0 140,55.6 A3.8,3.8 0 1,0 140,48 Z" />
+        android:pathData="M140,48 C142.10,48 143.8,49.70 143.8,51.8 C143.8,53.90 142.10,55.6 140,55.6 C137.90,55.6 136.2,53.90 136.2,51.8 C136.2,49.70 137.90,48 140,48 Z" />
 
     <!-- Back peeking card (tilted dark purple) -->
     <path
@@ -91,10 +91,10 @@
         android:fillColor="#5B0599"
         android:pathData="M112,87.5 L137,87.5 L137,100.5 L112,100.5 C108.4,100.5 105.5,97.6 105.5,94 C105.5,90.4 108.4,87.5 112,87.5 Z" />
 
-    <!-- White round snap button inside clasp -->
+    <!-- White round snap button inside clasp (pure cubic Bezier circle) -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M113,89.8 A4.2,4.2 0 1,0 113,98.2 A4.2,4.2 0 1,0 113,89.8 Z" />
+        android:pathData="M113,89.8 C115.32,89.8 117.2,91.68 117.2,94 C117.2,96.32 115.32,98.2 113,98.2 C110.68,98.2 108.8,96.32 108.8,94 C108.8,91.68 110.68,89.8 113,89.8 Z" />
 
     <!-- White seam highlight under clasp -->
     <path

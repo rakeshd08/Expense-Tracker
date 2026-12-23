@@ -9,8 +9,12 @@
     <string name="select_month">Select Month</string>
     <string name="select_year">Select Year</string>
     <string name="create">Create</string>
-    <string name="create_month_hint">Choose the month and year to start tracking your expenses.</string>
+    <string name="create_month_hint">Choose the month and enter any year to start tracking your expenses.</string>
+    <string name="year_hint">Enter year (e.g. 2026)</string>
     <string name="error_month_exists">This month already exists. Please choose a different month.</string>
+    <string name="error_invalid_year">Please enter a valid positive year.</string>
+    <string name="cd_decrease_year">Decrease year</string>
+    <string name="cd_increase_year">Increase year</string>
     <string name="month_created_msg">Created %1$s</string>
 
     <!-- Dashboard -->

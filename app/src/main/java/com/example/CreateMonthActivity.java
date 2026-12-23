@@ -2,10 +2,13 @@ package com.example;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -14,21 +17,22 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.List;
 
 /**
- * Screen 2: Create New Month screen with month/year dropdowns and duplicate validation.
+ * Screen 2: Create New Month screen with month dropdown, unlimited year input/steppers,
+ * and duplicate validation.
  */
 public class CreateMonthActivity extends AppCompatActivity {
 
+    private static final int MIN_YEAR = 1;
+    private static final int MAX_YEAR = 999999999;
+
     private DatabaseHelper dbHelper;
     private Spinner spinnerMonth;
-    private Spinner spinnerYear;
+    private EditText etYear;
     private TextView tvPreview;
     private TextView tvError;
-    private List<Integer> yearList;
     private boolean fromWelcome;
 
     @Override
@@ -44,23 +48,27 @@ public class CreateMonthActivity extends AppCompatActivity {
         fromWelcome = getIntent().getBooleanExtra(ExpenseUtils.EXTRA_FROM_WELCOME, false);
 
         spinnerMonth = findViewById(R.id.spinnerMonth);
-        spinnerYear = findViewById(R.id.spinnerYear);
+        etYear = findViewById(R.id.etYear);
         tvPreview = findViewById(R.id.tvSelectedMonthPreview);
         tvError = findViewById(R.id.tvCreateMonthError);
         ImageButton btnClose = findViewById(R.id.btnCloseCreateMonth);
         Button btnCreate = findViewById(R.id.btnCreateMonth);
+        Button btnYearDecrease = findViewById(R.id.btnYearDecrease);
+        Button btnYearIncrease = findViewById(R.id.btnYearIncrease);
 
-        setupMonthYearSpinners();
+        setupMonthAndYearControls();
 
         btnClose.setOnClickListener(v -> {
             finish();
             ExpenseUtils.applyBackTransition(this);
         });
 
+        btnYearDecrease.setOnClickListener(v -> stepYear(-1));
+        btnYearIncrease.setOnClickListener(v -> stepYear(1));
         btnCreate.setOnClickListener(v -> attemptCreateMonth());
     }
 
-    private void setupMonthYearSpinners() {
+    private void setupMonthAndYearControls() {
         ArrayAdapter<String> monthAdapter = new ArrayAdapter<>(
                 this,
                 R.layout.item_spinner_selected,
@@ -73,34 +81,11 @@ public class CreateMonthActivity extends AppCompatActivity {
         int currentMonthIdx = now.get(Calendar.MONTH);
         int currentYear = now.get(Calendar.YEAR);
 
-        yearList = new ArrayList<>();
-        int startYear = 2020;
-        int endYear = Math.max(2035, currentYear + 5);
-        int defaultYearPos = 0;
-        for (int y = startYear; y <= endYear; y++) {
-            yearList.add(y);
-            if (y == currentYear) {
-                defaultYearPos = yearList.size() - 1;
-            }
-        }
-
-        List<String> yearLabels = new ArrayList<>();
-        for (Integer y : yearList) {
-            yearLabels.add(String.valueOf(y));
-        }
-
-        ArrayAdapter<String> yearAdapter = new ArrayAdapter<>(
-                this,
-                R.layout.item_spinner_selected,
-                yearLabels
-        );
-        yearAdapter.setDropDownViewResource(R.layout.item_spinner_dropdown);
-        spinnerYear.setAdapter(yearAdapter);
-
         spinnerMonth.setSelection(currentMonthIdx);
-        spinnerYear.setSelection(defaultYearPos);
+        etYear.setText(String.valueOf(currentYear));
+        etYear.setSelection(etYear.getText().length());
 
-        AdapterView.OnItemSelectedListener listener = new AdapterView.OnItemSelectedListener() {
+        spinnerMonth.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 tvError.setVisibility(View.GONE);
@@ -110,22 +95,82 @@ public class CreateMonthActivity extends AppCompatActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
             }
-        };
+        });
 
-        spinnerMonth.setOnItemSelectedListener(listener);
-        spinnerYear.setOnItemSelectedListener(listener);
+        etYear.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                tvError.setVisibility(View.GONE);
+                updatePreview();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
         updatePreview();
+    }
+
+    private void stepYear(int delta) {
+        Integer current = parseYearInput();
+        int nextYear;
+        if (current == null) {
+            nextYear = Calendar.getInstance().get(Calendar.YEAR);
+        } else {
+            long candidate = (long) current + delta;
+            if (candidate < MIN_YEAR) {
+                nextYear = MIN_YEAR;
+            } else if (candidate > MAX_YEAR) {
+                nextYear = MAX_YEAR;
+            } else {
+                nextYear = (int) candidate;
+            }
+        }
+        etYear.setText(String.valueOf(nextYear));
+        etYear.setSelection(etYear.getText().length());
+    }
+
+    private Integer parseYearInput() {
+        String raw = etYear.getText().toString().trim();
+        if (raw.isEmpty()) {
+            return null;
+        }
+        try {
+            long value = Long.parseLong(raw);
+            if (value < MIN_YEAR || value > MAX_YEAR) {
+                return null;
+            }
+            return (int) value;
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     private void updatePreview() {
         int month1Based = spinnerMonth.getSelectedItemPosition() + 1;
-        int year = yearList.get(spinnerYear.getSelectedItemPosition());
-        tvPreview.setText(ExpenseUtils.formatMonthYear(month1Based, year));
+        Integer year = parseYearInput();
+        if (year != null) {
+            tvPreview.setText(ExpenseUtils.formatMonthYear(month1Based, year));
+        } else {
+            tvPreview.setText(ExpenseUtils.MONTH_NAMES[Math.max(0, Math.min(11, month1Based - 1))]);
+        }
     }
 
     private void attemptCreateMonth() {
         int month1Based = spinnerMonth.getSelectedItemPosition() + 1;
-        int year = yearList.get(spinnerYear.getSelectedItemPosition());
+        Integer year = parseYearInput();
+
+        if (year == null) {
+            tvError.setText(R.string.error_invalid_year);
+            tvError.setVisibility(View.VISIBLE);
+            etYear.requestFocus();
+            return;
+        }
 
         if (dbHelper.monthExists(month1Based, year)) {
             tvError.setText(R.string.error_month_exists);
